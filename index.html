@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Облік обладнання кафедри</title>
+</head>
+<body>
+    <h1>Облік обладнання кафедри</h1>
+
+    <h2>Картка обладнання</h2>
+
+    <p>Назва обладнання: Комп'ютер</p>
+    <p>Інвентарний номер: 001</p>
+
+    <label for="note">Примітки:</label>
+    <br>
+    <textarea id="note" rows="5" cols="40"
+        placeholder="Введіть примітку..."></textarea>
+
+    <br><br>
+    <button onclick="saveNote()">Зберегти примітку</button>
+
+    <p id="result"></p>
+
+    <script>
+        function saveNote() {
+            const note = document.getElementById("note").value;
+            localStorage.setItem("equipmentNote", note);
+            document.getElementById("result").textContent =
+                "Примітку збережено!";
+        }
+
+        window.onload = function() {
+            document.getElementById("note").value =
+                localStorage.getItem("equipmentNote") || "";
+        };
+    </script>
+</body>
+</html>
